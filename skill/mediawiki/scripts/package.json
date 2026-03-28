@@ -1,0 +1,10 @@
+{
+  "name": "mediawiki-skill-scripts",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mwbot": "^2.1.3"
+  }
+}

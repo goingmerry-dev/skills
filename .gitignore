@@ -1,0 +1,6 @@
+node_modules/
+.env
+LocalSettings.php
+mediawiki-workspace/
+MediaWiki-MCP-Server/
+docs/

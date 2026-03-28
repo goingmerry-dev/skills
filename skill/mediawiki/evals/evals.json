@@ -1,0 +1,69 @@
+{
+  "skill_name": "mediawiki",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Get the content of the Main Page from my wiki and tell me what's on it",
+      "expected_output": "Should use get-page to fetch Main Page content and summarize it to the user",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses-get-page-command",
+          "description": "Runs the get-page CLI command for Main Page",
+          "check": "The agent runs mediawiki-cli.mjs get-page with 'Main Page' as the title"
+        },
+        {
+          "name": "presents-content",
+          "description": "Summarizes or displays the page content to the user",
+          "check": "The agent presents the wikitext content or a summary of what's on the Main Page"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Create a wiki page called 'Project Notes' with some placeholder content about our Q1 goals",
+      "expected_output": "Should use create-page to create the page with generated content about Q1 goals",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses-create-page-command",
+          "description": "Runs the create-page CLI command",
+          "check": "The agent runs mediawiki-cli.mjs create-page with title 'Project Notes'"
+        },
+        {
+          "name": "provides-meaningful-content",
+          "description": "Generates wikitext content about Q1 goals, not just a stub",
+          "check": "The --source argument contains wikitext with headings/sections about Q1 goals"
+        },
+        {
+          "name": "reports-success",
+          "description": "Confirms the page was created",
+          "check": "The agent tells the user the page was successfully created"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Search my wiki for pages about 'test' and show me what revision history the first result has",
+      "expected_output": "Should chain search-page then get-page-history on the first result",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses-search-command",
+          "description": "Runs the search-page CLI command",
+          "check": "The agent runs mediawiki-cli.mjs search-page with query 'test'"
+        },
+        {
+          "name": "chains-to-history",
+          "description": "Uses the first search result to fetch history",
+          "check": "The agent runs mediawiki-cli.mjs get-page-history with the title from the first search result"
+        },
+        {
+          "name": "presents-revisions",
+          "description": "Shows revision history to the user",
+          "check": "The agent displays revision IDs, timestamps, users, and/or comments from the history"
+        }
+      ]
+    }
+  ]
+}
