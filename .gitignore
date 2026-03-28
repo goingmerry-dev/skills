@@ -4,3 +4,4 @@ LocalSettings.php
 mediawiki-workspace/
 MediaWiki-MCP-Server/
 docs/
+.DS_Store
