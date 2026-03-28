@@ -2,18 +2,27 @@
 
 ## Environment Variables
 
-### Required
+Configuration is stored in `<skill-path>/scripts/.env`. Copy the example file to get started:
 
 ```bash
-export MEDIAWIKI_URL="https://en.wikipedia.org"
+cd <skill-path>/scripts
+cp .env.example .env
+```
+
+Then edit `.env` with your settings.
+
+### Required
+
+```env
+MEDIAWIKI_URL=https://wiki.example.com
 ```
 
 The base URL of the wiki (no trailing slash). This is the only variable needed for read-only operations on public wikis.
 
 ### Optional
 
-```bash
-export MEDIAWIKI_SCRIPT_PATH="/w"      # Default: /w
+```env
+MEDIAWIKI_SCRIPT_PATH=/w      # Default: /w
 ```
 
 The path to MediaWiki's script directory. Most wikis use `/w`. Some use an empty string.
@@ -22,8 +31,8 @@ The path to MediaWiki's script directory. Most wikis use `/w`. Some use an empty
 
 #### OAuth2 Token (preferred)
 
-```bash
-export MEDIAWIKI_TOKEN="your-oauth2-access-token"
+```env
+MEDIAWIKI_TOKEN=your-oauth2-access-token
 ```
 
 To obtain a token:
@@ -37,9 +46,9 @@ Note: OAuth2 requires the [OAuth extension](https://www.mediawiki.org/wiki/Exten
 
 #### Bot Password (fallback)
 
-```bash
-export MEDIAWIKI_USERNAME="YourUsername@BotName"
-export MEDIAWIKI_PASSWORD="generated-bot-password"
+```env
+MEDIAWIKI_USERNAME=YourUsername@BotName
+MEDIAWIKI_PASSWORD=generated-bot-password
 ```
 
 To create bot credentials:
@@ -49,14 +58,15 @@ To create bot credentials:
 
 ## First-Time Setup
 
-1. Install dependencies:
+1. Install dependencies and create `.env`:
    ```bash
    cd <skill-path>/scripts && npm install
+   cp .env.example .env
    ```
 
-2. Set the wiki URL:
-   ```bash
-   export MEDIAWIKI_URL="https://en.wikipedia.org"
+2. Edit `.env` to set the wiki URL:
+   ```env
+   MEDIAWIKI_URL=https://en.wikipedia.org
    ```
 
 3. Test the connection:

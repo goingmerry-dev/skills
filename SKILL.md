@@ -9,17 +9,18 @@ Read, search, edit, and manage pages on any MediaWiki wiki through a CLI that ha
 
 ## Setup
 
-Before first use, install dependencies:
+Before first use, install dependencies and configure the target wiki:
 ```bash
 cd <this-skill>/scripts && npm install
+cp .env.example .env
 ```
 
-Set the target wiki via environment variable:
-```bash
-export MEDIAWIKI_URL="https://en.wikipedia.org"
+Edit `.env` to set your wiki URL and (optionally) authentication credentials:
+```env
+MEDIAWIKI_URL=https://en.wikipedia.org
 ```
 
-For write operations, also set authentication. See `references/setup.md` for OAuth2 and bot password configuration.
+For write operations, also set authentication in `.env`. See `references/setup.md` for OAuth2 and bot password configuration.
 
 ## CLI Location
 
